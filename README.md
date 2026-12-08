@@ -4,7 +4,7 @@
 
 I started Bob because I was bored and wanted to try making an esolang for the web. It grew into a small compiler written in C: Bob source goes in, and standalone HTML or split HTML/CSS/JavaScript files come out.
 
-It’s an experiment in language design, browser output, and finding out how much of a web page can be described with syntax that looks a little like a conversation.
+It's an experiment in language design, browser output, and finding out how much of a web page can be described with syntax that looks a little like a conversation.
 
 ## A tiny example
 
@@ -21,33 +21,23 @@ when click(hello_btn) make-->
 
 ## Installation & Quick Start
 
-### Via npm (Recommended for macOS, Linux, and Windows)
-
-Zero build setup or C compiler required:
-
-```sh
-# Install globally
-npm install -g bob-lang
-
-# Compile a Bob file
-bobc app.bob -o dist/index.html
-```
-
-Or run directly without installing:
-
-```sh
-npx bob-lang app.bob -o dist/index.html
-```
-
 ### Build from source
 
-You need a C compiler such as GCC or Clang, and `make` for the commands below.
+You need a C compiler such as GCC or Clang, and `make`.
 
 ```sh
 git clone https://github.com/thekzbn/bob.git
 cd bob
 make
 make test
+```
+
+The Makefile names the compiler `bobc.exe` on every platform, including macOS and Linux, so the commands below work everywhere.
+
+Start a new project with starter files (`app.bob`, `style.css` and a `dist/` folder):
+
+```sh
+./bobc.exe init my-site
 ```
 
 Compile an example to a standalone HTML page:
@@ -64,7 +54,16 @@ mkdir -p dist
 ./bobc.exe examples/interactive_greeting.bob --split dist
 ```
 
-Open the generated HTML in a browser. Create the output directory first; the compiler currently expects it to exist.
+Open the generated HTML in a browser. Create the output directory first; the compiler currently expects it to exist. Run `./bobc.exe --help` for all options.
+
+### Via npm (not published yet)
+
+The `npm/` folder contains a `bob-lang` package with prebuilt binaries for macOS (arm64 and x64), Linux (x64 and arm64) and Windows (x64). It has not been published to npm yet, so `npm install -g bob-lang` does not work today. Once it is published, you will be able to run:
+
+```sh
+npm install -g bob-lang
+bobc app.bob -o dist/index.html
+```
 
 ## What Bob can do
 
@@ -88,7 +87,14 @@ Elements without a custom ID can receive a generated ID. The current format comb
 - [Automatic ID generation](docs/ID_GENERATOR.md)
 - [Compiler architecture](docs/architecture_and_design_system.html)
 
-The syntax reference is the place to look up current language behavior; the other docs go deeper into implementation and design decisions.
+The syntax reference is the place to look up current language behavior; the other docs go deeper into implementation and design decisions. The two HTML guides are their own source; there is no Markdown version to keep in sync.
+
+- [Changelog](CHANGELOG.md)
+- [Releasing](RELEASING.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Writing guide](WRITING.md)
 
 ## Status
 

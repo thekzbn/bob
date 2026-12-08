@@ -62,5 +62,6 @@ bobc input.bob -o index.html
 
 ## Documentation & Repository
 
-* Complete syntax guide and language reference: [GitHub Repository](https://github.com/ayomide/bob)
-* License: MIT
+* Source code, syntax reference and guides: [github.com/thekzbn/bob](https://github.com/thekzbn/bob)
+* Syntax reference: [docs/SYNTAX_REFERENCE.md](https://github.com/thekzbn/bob/blob/main/docs/SYNTAX_REFERENCE.md)
+* License: [GNU Affero General Public License v3.0](https://github.com/thekzbn/bob/blob/main/LICENSE)
