@@ -56,9 +56,9 @@ mkdir -p dist
 
 Open the generated HTML in a browser. Create the output directory first; the compiler currently expects it to exist. Run `./bobc.exe --help` for all options.
 
-### Via npm (not published yet)
+### Via npm (coming soon)
 
-The `npm/` folder contains a `bob-lang` package with prebuilt binaries for macOS (arm64 and x64), Linux (x64 and arm64) and Windows (x64). It has not been published to npm yet, so `npm install -g bob-lang` does not work today. Once it is published, you will be able to run:
+The `bob-lang` package has prebuilt binaries for macOS (arm64 and x64), Linux (x64 and arm64) and Windows (x64). Version 0.1.0 is staged on npm and waiting for approval, so `npm install -g bob-lang` does not work yet. Until then, download a binary from the [v0.1.0 release](https://github.com/thekzbn/bob/releases/tag/v0.1.0). Once the package is live, you will be able to run:
 
 ```sh
 npm install -g bob-lang
