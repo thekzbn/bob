@@ -5,9 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-## [0.1.0] - not yet published
+## [0.1.0] - 2026-12-08
 
-The `v0.1.0` tag was pushed on 2026-11-15, but both release runs were cancelled, so there is no GitHub Release and nothing on npm yet. See [RELEASING.md](RELEASING.md).
+Binaries for all five platforms are on the [GitHub Release](https://github.com/thekzbn/bob/releases/tag/v0.1.0). The npm package is staged and goes live once a maintainer approves it.
 
 ### Added
 

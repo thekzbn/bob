@@ -37,4 +37,4 @@ The npm wrapper (`npm/index.js`) picks the right binary for the user's platform.
 ## Rules
 
 - Do not move, reuse or delete a tag once its release is published. If a release needs fixing, publish a new version.
-- `v0.1.0` was tagged on 2026-11-15, but both release runs were cancelled, so nothing was published. To release it, re-run the workflow for that tag from the **Actions** tab. Because nothing was published under it, deleting and re-creating that one tag on a newer commit is also fine.
+- `v0.1.0` was first tagged on 2026-11-15, but both release runs were cancelled because the `macos-13` runner was retired. Nothing had been published, so the tag was re-created on 2026-12-08 on the commit that fixed the runner. It is now published and must not be moved again.
