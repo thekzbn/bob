@@ -21,6 +21,26 @@ when click(hello_btn) make-->
 
 ## Installation & Quick Start
 
+### Install with npm
+
+The [`bob-lang`](https://www.npmjs.com/package/bob-lang) package ships prebuilt binaries for macOS (arm64 and x64), Linux (x64 and arm64) and Windows (x64). It needs Node.js 16 or later.
+
+```sh
+npm install -g bob-lang
+```
+
+Start a new project with starter files (`app.bob`, `style.css` and a `dist/` folder), then compile it:
+
+```sh
+bobc init my-site
+cd my-site
+bobc app.bob -o dist/index.html
+```
+
+Create the output directory first if it doesn't exist; the compiler currently expects it to. Run `bobc --help` for all options.
+
+You can also download a binary directly from the [v0.1.0 release](https://github.com/thekzbn/bob/releases/tag/v0.1.0).
+
 ### Build from source
 
 You need a C compiler such as GCC or Clang, and `make`.
@@ -55,15 +75,6 @@ mkdir -p dist
 ```
 
 Open the generated HTML in a browser. Create the output directory first; the compiler currently expects it to exist. Run `./bobc.exe --help` for all options.
-
-### Via npm (coming soon)
-
-The `bob-lang` package has prebuilt binaries for macOS (arm64 and x64), Linux (x64 and arm64) and Windows (x64). Version 0.1.0 is staged on npm and waiting for approval, so `npm install -g bob-lang` does not work yet. Until then, download a binary from the [v0.1.0 release](https://github.com/thekzbn/bob/releases/tag/v0.1.0). Once the package is live, you will be able to run:
-
-```sh
-npm install -g bob-lang
-bobc app.bob -o dist/index.html
-```
 
 ## What Bob can do
 
