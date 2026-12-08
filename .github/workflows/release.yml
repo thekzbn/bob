@@ -9,26 +9,30 @@ on:
 jobs:
   build-macos:
     name: Build macOS (x64 and ARM64)
-    runs-on: macos-13
+    # macos-13 (Intel) was retired, so both v0.1.0 runs waited for a runner
+    # until they were cancelled. macos-latest is Apple Silicon: build arm64
+    # natively and cross-compile x64.
+    runs-on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Compile Bob compiler for macOS x64 and ARM64
+      - name: Compile Bob compiler for macOS ARM64 and x64
         run: |
           mkdir -p bin
-          # Build x64 binary
-          clang -Wall -Wextra -std=c11 -O2 \
-            src/lexer.c src/ast.c src/parser.c src/meta.c src/id_gen.c src/codegen.c src/main.c \
-            -o bin/bobc-darwin-x64
-          chmod +x bin/bobc-darwin-x64
-          ./bin/bobc-darwin-x64 --version
-
-          # Cross-compile ARM64 binary for Apple Silicon
+          # Build ARM64 binary natively for Apple Silicon
           clang -target arm64-apple-macos11 -Wall -Wextra -std=c11 -O2 \
             src/lexer.c src/ast.c src/parser.c src/meta.c src/id_gen.c src/codegen.c src/main.c \
             -o bin/bobc-darwin-arm64
           chmod +x bin/bobc-darwin-arm64
+          ./bin/bobc-darwin-arm64 --version
+
+          # Cross-compile x64 binary for Intel Macs
+          clang -target x86_64-apple-macos10.15 -Wall -Wextra -std=c11 -O2 \
+            src/lexer.c src/ast.c src/parser.c src/meta.c src/id_gen.c src/codegen.c src/main.c \
+            -o bin/bobc-darwin-x64
+          chmod +x bin/bobc-darwin-x64
+          file bin/bobc-darwin-arm64 bin/bobc-darwin-x64
 
       - name: Upload macOS ARM64 binary artifact
         uses: actions/upload-artifact@v4
