@@ -15,7 +15,8 @@ Releases are built from version tags by `.github/workflows/release.yml`. Pushing
    git push origin v0.2.0
    ```
 
-6. On GitHub, open **Actions** and check that "Release and Publish npm Package" succeeds. Then check the release page and `npm view bob-lang`.
+6. On GitHub, open **Actions** and check that "Release and Publish npm Package" succeeds. Then check the release page.
+7. npm stages the publish rather than making it live. Approve it with two-factor authentication: on npmjs.com, open `bob-lang`, go to the **Staged Packages** tab and click **Approve**, or run `npm stage list bob-lang` and then `npm stage approve <id>`. Then check `npm view bob-lang version`.
 
 ## What the workflow builds
 
@@ -31,7 +32,7 @@ The npm wrapper (`npm/index.js`) picks the right binary for the user's platform.
 ## Requirements
 
 - An `NPM_TOKEN` repository secret with publish rights to `bob-lang`.
-- The workflow can also be started by hand (`workflow_dispatch`), but it only publishes to npm and creates a release for tag pushes.
+- The workflow can also be started by hand (`workflow_dispatch`). Left empty, it only builds and checks the package. With `release_tag` set to an existing tag, it also creates or updates that tag's GitHub Release and attaches the binaries, but still does not publish to npm. Use this if a tag's npm publish worked but its GitHub Release did not.
 
 ## Rules
 

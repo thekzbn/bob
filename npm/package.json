@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "description": "The Bob esoteric web programming language compiler",
   "bin": {
-    "bobc": "./index.js",
-    "bob": "./index.js"
+    "bobc": "index.js",
+    "bob": "index.js"
   },
   "scripts": {
     "test": "node index.js --version"
