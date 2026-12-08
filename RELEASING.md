@@ -21,7 +21,7 @@ Releases are built from version tags by `.github/workflows/release.yml`. Pushing
 
 | Platform | Binary | Runner |
 |---|---|---|
-| macOS arm64 and x64 | `bobc-darwin-arm64`, `bobc-darwin-x64` | `macos-13` (arm64 is cross-compiled with Clang) |
+| macOS arm64 and x64 | `bobc-darwin-arm64`, `bobc-darwin-x64` | `macos-latest` (Apple Silicon; x64 is cross-compiled with Clang) |
 | Linux x64 | `bobc-linux-x64` | `ubuntu-latest` |
 | Linux arm64 | `bobc-linux-arm64` | `ubuntu-latest` |
 | Windows x64 | `bobc-win32-x64.exe` | `windows-latest` |
